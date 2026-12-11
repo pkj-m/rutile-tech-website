@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BroGen alpha · Download for Android</title>
+  <meta name="description" content="Try BroGen early: download the Android alpha and star in AI videos of yourself doing the impossible." />
+  <link rel="canonical" href="https://rutiletech.com/brogen/alpha/" />
+  <link rel="icon" type="image/png" href="/brogen/assets/favicon.png" />
+  <meta property="og:title" content="BroGen alpha for Android" />
+  <meta property="og:description" content="One pic. Infinite you. Download the alpha and star in impossible AI videos." />
+  <meta property="og:image" content="https://rutiletech.com/brogen/assets/i0021.jpg" />
+  <link rel="stylesheet" href="/brogen/brogen.css" />
+  <style>
+    .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+    .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+    .steps li::before { content: counter(s); display: grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--ink);
+      border-radius: 10px; font-weight: 900; background: var(--butter); box-shadow: 2px 2px 0 var(--ink-soft); }
+    .steps b { display: block; margin-bottom: 2px; }
+    .steps p { margin: 0; color: var(--muted); font-size: 15px; }
+    .meta { font-size: 14px; color: var(--muted); margin-top: 12px; }
+    .meta code { font-size: 12px; word-break: break-all; }
+    .dl { font-size: 18px; padding: 18px 28px; }
+  </style>
+</head>
+<body>
+  <header class="wrap bar">
+    <a class="brand" href="/brogen/"><img src="/brogen/assets/logo.png" alt="" />BroGen</a>
+    <nav class="nav" aria-label="BroGen">
+      <a href="/brogen/">Home</a><a href="/brogen/privacy/">Privacy</a><a href="/brogen/terms/">Terms</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero" style="padding-bottom:28px">
+      <div>
+        <span class="sticker">ALPHA · ANDROID</span>
+        <h1>Try BroGen<br />before everyone.</h1>
+        <p class="lede">Download the alpha, snap one selfie and star in AI videos of yourself doing the impossible.
+          It's free while we test it.</p>
+        <div class="ctas">
+          <a class="btn primary dl" id="dl" href="https://bro-gen-backend-okt0.onrender.com/download/android">⬇ Download BroGen for Android</a>
+        </div>
+        <p class="meta" id="meta">Android 8.0 or newer · about 17 MB</p>
+      </div>
+      <div class="clips" aria-label="Example BroGen videos">
+        <div class="clip"><video src="/brogen/assets/i0056.mp4" poster="/brogen/assets/i0056.jpg" autoplay muted loop playsinline aria-label="Example: a Diwali phoenix"></video><span class="tag">Diwali Phoenix</span></div>
+        <div class="clip"><video src="/brogen/assets/i0021.mp4" poster="/brogen/assets/i0021.jpg" autoplay muted loop playsinline aria-label="Example: chai on the Moon"></video><span class="tag">Chai on the Moon</span></div>
+      </div>
+    </div>
+
+    <section class="wrap" style="padding-left:0;padding-right:0">
+      <div class="card">
+        <h2 style="font-size:28px">How to install</h2>
+        <ol class="steps">
+          <li><div><b>Tap Download on your Android phone.</b><p>Chrome may warn that this type of file can harm your device. Tap
+            <b style="display:inline">Download anyway</b>: it's the same app we publish on Google Play, signed by us.</p></div></li>
+          <li><div><b>Open the downloaded file.</b><p>Tap the notification, or find <b style="display:inline">BroGen-…apk</b> in Files → Downloads.</p></div></li>
+          <li><div><b>Allow installs from your browser, once.</b><p>Android asks for permission to install apps from Chrome (or
+            Files). Tap <b style="display:inline">Settings</b>, switch on <b style="display:inline">Allow from this source</b>, then go back.</p></div></li>
+          <li><div><b>Tap Install.</b><p>If Google Play Protect says it doesn't recognise the app, tap <b style="display:inline">More details →
+            Install anyway</b>. It's new, so Play hasn't seen it yet.</p></div></li>
+          <li><div><b>Open BroGen, sign up and snap your selfie.</b><p>Got an invite code from a friend? Enter it when you sign up: you both get 5 free videos.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="wrap" style="padding-left:0;padding-right:0">
+      <div class="cards">
+        <div class="card"><h3>Updates</h3><p>This version doesn't update itself. Come back here for new versions: download and
+          install over the top, and your account and videos stay.</p></div>
+        <div class="card"><h3>Already have BroGen from Google Play?</h3><p>You don't need this. The two can't be installed together:
+          to switch, uninstall one first (your account and videos are kept on our servers).</p></div>
+        <div class="card"><h3>Good to know</h3><p>BroGen is for people 18 and over. Only upload photos of yourself. Questions or
+          bugs: <a href="mailto:pankaj@rutiletech.com?subject=BroGen%20alpha">pankaj@rutiletech.com</a>.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Rutile Technologies, Inc.</span>
+      <span><a href="/brogen/">BroGen</a> · <a href="/brogen/privacy/">Privacy policy</a> · <a href="/brogen/terms/">Terms of use</a> · <a href="/brogen/delete-account/">Delete account</a></span>
+    </div>
+  </footer>
+  <script>
+    // Version, size and checksum of the latest APK, from the server (so the page never needs editing for a new build).
+    fetch("https://bro-gen-backend-okt0.onrender.com/download/android.json")
+      .then((r) => r.ok ? r.json() : null)
+      .then((m) => {
+        if (!m) return;
+        const mb = (m.size_bytes / 1048576).toFixed(1);
+        document.getElementById("dl").textContent = `⬇ Download BroGen ${m.version} for Android`;
+        document.getElementById("meta").innerHTML = `Version ${m.version} · ${mb} MB · Android ${m.min_android}+ · published ${m.published}` +
+          `<br>SHA-256: <code>${m.sha256}</code>`;
+      }).catch(() => {});
+  </script>
+</body>
+</html>
