@@ -27,6 +27,22 @@
   </header>
 
   <main>
+    <section id="invite" class="wrap" hidden style="padding-top:8px">
+      <div class="card beta lilac">
+        <div>
+          <span class="sticker">YOU'RE INVITED</span>
+          <h2 style="margin:14px 0 8px">A friend invited you to BroGen</h2>
+          <p style="margin:0">Sign up with this invite code and you both get <b>5 free videos</b>. It's filled in
+            automatically when you install from the button, or type it on the sign-up screen.</p>
+        </div>
+        <div class="ctas" style="flex-direction:column;align-items:stretch">
+          <button class="btn secondary" id="inviteCode" type="button" title="Tap to copy" style="font-size:24px;letter-spacing:.12em;justify-content:center"></button>
+          <a class="btn primary" id="inviteInstall" href="https://play.google.com/store/apps/details?id=com.rutile.brogen">Get BroGen on Google Play</a>
+          <span class="small" style="text-align:center">Beta testers: join the beta first (below).</span>
+        </div>
+      </div>
+    </section>
+
     <div class="wrap hero">
       <div>
         <span class="sticker">CLOSED BETA · ANDROID</span>
@@ -98,5 +114,22 @@
     </div>
   </footer>
   <script>document.getElementById("y").textContent = new Date().getFullYear();</script>
+  <script>
+    // Invite links: rutiletech.com/brogen/?ref=CODE shows the code and passes it to Google Play as the install
+    // referrer, so the app pre-fills it on the sign-up screen.
+    (function () {
+      var code = (new URLSearchParams(location.search).get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      if (code.length < 6) return;
+      var box = document.getElementById("invite"), btn = document.getElementById("inviteCode");
+      btn.textContent = code;
+      btn.onclick = function () {
+        if (navigator.clipboard) navigator.clipboard.writeText(code);
+        btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = code; }, 1400);
+      };
+      document.getElementById("inviteInstall").href =
+        "https://play.google.com/store/apps/details?id=com.rutile.brogen&referrer=" + encodeURIComponent("ref=" + code);
+      box.hidden = false;
+    })();
+  </script>
 </body>
 </html>
