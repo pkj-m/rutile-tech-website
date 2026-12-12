@@ -92,7 +92,7 @@
             <li><b>Install BroGen</b> from Google Play, sign up and snap your selfie.</li>
           </ol>
           <p class="small" style="margin-top:8px">If Google Play says the app isn't available yet, Google is still
-            reviewing the beta. Can't wait? <a data-ph="brogen_cta_clicked" data-ph-cta="alpha_page" href="/brogen/alpha/">Download the alpha APK directly</a>.</p>
+            reviewing the beta.</p>
         </div>
         <div class="ctas" style="flex-direction:column;align-items:stretch">
           <a class="btn primary" data-ph="brogen_cta_clicked" data-ph-cta="join_beta_group" href="https://groups.google.com/g/brogen-beta">1 · Join the beta group</a>
@@ -139,6 +139,27 @@
         "https://play.google.com/store/apps/details?id=com.rutile.brogen&referrer=" + encodeURIComponent("ref=" + code);
       box.hidden = false;
     })();
+
+    // Install attribution: every Google Play store link carries, in Play's install referrer, the invite code, the
+    // visit's utm_* tags (this URL's, else the first ones PostHog saw for this visitor) and the PostHog id, e.g.
+    // referrer=ref=K7QX4M&utm_source=instagram&ph=0193…  The app reads it once after install, so a sign-up can be
+    // tied back to the channel and to this web visit.
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href*="play.google.com/store/apps/details"]');
+      if (!a) return;
+      var url = new URL(a.href), here = new URLSearchParams(location.search), out = new URLSearchParams();
+      var ref = (here.get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+      if (ref.length >= 6) out.set("ref", ref);
+      var ph = window.posthog && posthog.get_property ? posthog : null;
+      ["utm_source", "utm_medium", "utm_campaign", "utm_content"].forEach(function (k) {
+        var v = here.get(k) || (ph && ph.get_property("$initial_" + k)) || (ph && ph.get_property(k));
+        if (v) out.set(k, String(v).slice(0, 60));
+      });
+      if (!out.get("utm_source") && document.referrer && new URL(document.referrer).host !== location.host)
+        out.set("utm_source", new URL(document.referrer).host.replace(/^www\./, ""));
+      if (ph && ph.get_distinct_id) out.set("ph", ph.get_distinct_id());
+      if ([...out.keys()].length) { url.searchParams.set("referrer", out.toString()); a.href = url.toString(); }
+    }, true);
   </script>
 </body>
 </html>
