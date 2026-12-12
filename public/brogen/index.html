@@ -14,6 +14,7 @@
   <meta property="og:image" content="https://rutiletech.com/brogen/assets/i0021.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="/brogen/brogen.css" />
+  <script src="/analytics.js"></script>
 </head>
 <body>
   <header class="wrap bar">
@@ -37,7 +38,7 @@
         </div>
         <div class="ctas" style="flex-direction:column;align-items:stretch">
           <button class="btn secondary" id="inviteCode" type="button" title="Tap to copy" style="font-size:24px;letter-spacing:.12em;justify-content:center"></button>
-          <a class="btn primary" id="inviteInstall" href="https://play.google.com/store/apps/details?id=com.rutile.brogen">Get BroGen on Google Play</a>
+          <a class="btn primary" id="inviteInstall" data-ph="brogen_cta_clicked" data-ph-cta="invite_install_play" href="https://play.google.com/store/apps/details?id=com.rutile.brogen">Get BroGen on Google Play</a>
           <span class="small" style="text-align:center">Beta testers: join the beta first (below).</span>
         </div>
       </div>
@@ -90,12 +91,12 @@
             <li><b>Install BroGen</b> from Google Play, sign up and snap your selfie.</li>
           </ol>
           <p class="small" style="margin-top:8px">If Google Play says the app isn't available yet, Google is still
-            reviewing the beta. Can't wait? <a href="/brogen/alpha/">Download the alpha APK directly</a>.</p>
+            reviewing the beta. Can't wait? <a data-ph="brogen_cta_clicked" data-ph-cta="alpha_page" href="/brogen/alpha/">Download the alpha APK directly</a>.</p>
         </div>
         <div class="ctas" style="flex-direction:column;align-items:stretch">
-          <a class="btn primary" href="https://groups.google.com/g/brogen-beta">1 · Join the beta group</a>
-          <a class="btn secondary" href="https://play.google.com/apps/testing/com.rutile.brogen">2 · Become a tester</a>
-          <a class="btn secondary" href="https://play.google.com/store/apps/details?id=com.rutile.brogen">3 · Install from Play</a>
+          <a class="btn primary" data-ph="brogen_cta_clicked" data-ph-cta="join_beta_group" href="https://groups.google.com/g/brogen-beta">1 · Join the beta group</a>
+          <a class="btn secondary" data-ph="brogen_cta_clicked" data-ph-cta="become_tester" href="https://play.google.com/apps/testing/com.rutile.brogen">2 · Become a tester</a>
+          <a class="btn secondary" data-ph="brogen_cta_clicked" data-ph-cta="install_play" href="https://play.google.com/store/apps/details?id=com.rutile.brogen">3 · Install from Play</a>
         </div>
       </div>
     </section>
@@ -123,10 +124,13 @@
     (function () {
       var code = (new URLSearchParams(location.search).get("ref") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
       if (code.length < 6) return;
+      // Every later event from this visitor carries the invite code, so installs can be traced to inviters.
+      if (window.posthog) { posthog.register({ ref_code: code }); posthog.capture("brogen_invite_viewed", { ref_code: code }); }
       var box = document.getElementById("invite"), btn = document.getElementById("inviteCode");
       btn.textContent = code;
       btn.onclick = function () {
         if (navigator.clipboard) navigator.clipboard.writeText(code);
+        if (window.posthog) posthog.capture("brogen_invite_code_copied", { ref_code: code });
         btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = code; }, 1400);
       };
       document.getElementById("inviteInstall").href =
