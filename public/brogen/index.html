@@ -105,7 +105,7 @@
     <section id="support" class="wrap">
       <h2>Support</h2>
       <div class="cards two">
-        <div class="card"><h3>Questions or bugs</h3><p>Email <a href="mailto:pankaj@rutiletech.com?subject=BroGen%20support">pankaj@rutiletech.com</a>. Beta testers: a screenshot and the time it happened help a lot.</p></div>
+        <div class="card"><h3>Questions or bugs</h3><p>Email <a href="mailto:support@rutiletech.com?subject=BroGen%20support">support@rutiletech.com</a>. Beta testers: a screenshot and the time it happened help a lot.</p></div>
         <div class="card"><h3>Report a video</h3><p>If a BroGen video is offensive, misleading or shows someone without their consent, email us with the video or a link and we'll review it quickly.</p></div>
         <div class="card"><h3>Follow BroGen</h3><p>New ideas, the funniest clips and beta news on Instagram: <a href="https://www.instagram.com/brogen.app/" target="_blank" rel="noopener" data-ph="brogen_instagram_clicked" data-ph-where="support">@brogen.app</a>.</p></div>
         <div class="card"><h3>Delete your account</h3><p>You can delete your account and data at any time. <a href="/brogen/delete-account/">Here's how</a>.</p></div>
@@ -157,6 +157,9 @@
       });
       if (!out.get("utm_source") && document.referrer && new URL(document.referrer).host !== location.host)
         out.set("utm_source", new URL(document.referrer).host.replace(/^www\./, ""));
+      // Anonymous visitors have no PostHog person (identified_only). Make one now, so when the app later identifies
+      // with this id the web visit (utm, pages, this click) joins the user's person instead of being left orphaned.
+      if (ph && ph.createPersonProfile) ph.createPersonProfile();
       if (ph && ph.get_distinct_id) out.set("ph", ph.get_distinct_id());
       if ([...out.keys()].length) { url.searchParams.set("referrer", out.toString()); a.href = url.toString(); }
     }, true);
