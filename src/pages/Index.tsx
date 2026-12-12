@@ -21,11 +21,13 @@ const LEADING = 0.16 * CAP; // gap between lines when the word is stacked
 
 // The word is an SVG mask over the videos: a sheet in the page colour with the letters cut out. After the web font
 // loads, each line and each glyph is measured so the sheet fits the word exactly and each video sits behind its
-// letter. `lines` splits the word over several lines (on phones: RUT / ILE), left-aligned at the same size.
+// letter. `lines` splits the word over several lines (on phones: RUT / ILE) at the same size; shorter lines are
+// spaced out so every line spans the same width.
 function VideoWord({ lines }: { lines: string[] }) {
   const measure = useRef<(SVGTextElement | null)[]>([]);
   const [view, setView] = useState<Box | null>(null);
   const [glyphs, setGlyphs] = useState<Box[]>([]);
+  const [placed, setPlaced] = useState<string[] | null>(null); // per-line explicit glyph x positions
   const maskId = `rutile-cut-${useId().replace(/:/g, "")}`;
   const baseline = (i: number) => i * (CAP + LEADING);
 
@@ -33,21 +35,28 @@ function VideoWord({ lines }: { lines: string[] }) {
     let cancelled = false;
     const fit = () => {
       if (cancelled) return;
-      const out: Box[] = [];
-      let left = Infinity, right = -Infinity;
-      lines.forEach((line, li) => {
-        const t = measure.current[li];
-        if (!t) return;
+      // Natural glyph positions (advance boxes) of each line.
+      const natural = lines.map((line, li) => {
+        const t = measure.current[li]!;
         const b = t.getBBox();
-        left = Math.min(left, b.x); right = Math.max(right, b.x + b.width);
-        // Glyph advance boxes tile the line; the first and last stretch to the line's edges.
-        const xs = Array.from(line, (_, i) => t.getExtentOfChar(i).x);
-        const edges = [b.x, ...xs.slice(1), b.x + b.width];
+        return { left: b.x, right: b.x + b.width, xs: Array.from(line, (_, i) => t.getExtentOfChar(i).x) };
+      });
+      const left = Math.min(...natural.map((n) => n.left));
+      const right = Math.max(...natural.map((n) => n.right));
+      const out: Box[] = [], xLists: string[] = [];
+      natural.forEach((n, li) => {
+        // Spread the line's glyphs so it ends where the widest line ends.
+        const extra = n.xs.length > 1 ? (right - n.right) / (n.xs.length - 1) : 0;
+        const xs = n.xs.map((x, i) => x + i * extra);
+        xLists.push(xs.map((x) => x.toFixed(2)).join(" "));
+        // Each glyph's video runs from the middle of the gap before it to the middle of the gap after it.
+        const edges = [n.left, ...xs.slice(1).map((x) => x - extra / 2), right];
         xs.forEach((_, i) => out.push({ x: edges[i], y: baseline(li) - CAP, w: edges[i + 1] - edges[i], h: CAP }));
       });
       // Height runs from the first line's cap height to the last line's baseline (getBBox adds ascent and descent).
       setView({ x: left, y: -CAP, w: right - left, h: baseline(lines.length - 1) + CAP });
       setGlyphs(out);
+      setPlaced(xLists);
     };
     document.fonts.ready.then(fit);
     return () => { cancelled = true; };
@@ -66,7 +75,7 @@ function VideoWord({ lines }: { lines: string[] }) {
         <defs>
           <mask id={maskId} maskUnits="userSpaceOnUse" x={v.x} y={v.y} width={v.w} height={v.h}>
             <rect x={v.x} y={v.y} width={v.w} height={v.h} fill="#fff" />
-            {lines.map((line, i) => <text key={i} className="word-glyphs" x="0" y={baseline(i)} fill="#000">{line}</text>)}
+            {lines.map((line, i) => <text key={i} className="word-glyphs" x={placed?.[i] ?? 0} y={baseline(i)} fill="#000">{line}</text>)}
           </mask>
         </defs>
         <rect className="word-sheet" x={v.x} y={v.y} width={v.w} height={v.h} mask={`url(#${maskId})`} />

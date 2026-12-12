@@ -53,6 +53,7 @@ section.wrap#beta { padding-top: 48px; }
 h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 900; letter-spacing: -.035em; line-height: 1.05; margin: 0 0 20px; }
 h3 { font-size: 18px; font-weight: 800; margin: 0 0 6px; letter-spacing: -.01em; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
 .card { background: #fff; border: 2px solid var(--ink); border-radius: 16px; box-shadow: 5px 5px 0 var(--ink-soft); padding: 20px; }
 .card .num { display: inline-grid; place-items: center; width: 40px; height: 40px; border: 2px solid var(--ink);
              border-radius: 10px; font-weight: 900; margin-bottom: 12px; box-shadow: 2px 2px 0 var(--ink-soft); }
@@ -91,7 +92,7 @@ footer a { color: var(--muted); }
   .hero { grid-template-columns: 1fr; gap: 24px; }
   .clips { height: 400px; max-width: 360px; margin: 0 auto; width: 100%; }
   .clip { width: 170px; } .clip:nth-child(2) { left: 140px; }
-  .cards { grid-template-columns: 1fr; }
+  .cards, .cards.two { grid-template-columns: 1fr; }
   .strip { grid-template-columns: repeat(2, 1fr); }
   .beta { grid-template-columns: 1fr; }
   .bar { flex-wrap: wrap; }
