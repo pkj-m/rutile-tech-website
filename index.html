@@ -3,8 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rutile: An app studio</title>
+    <title>Rutile: An app studio for AI apps, makers of BroGen</title>
     <meta name="description" content="Rutile is an app studio. We turn frontier AI into apps people actually open. First up: BroGen, AI videos starring you." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0c0c0c" />
     <link rel="canonical" href="https://rutiletech.com/" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
@@ -15,18 +17,85 @@
     <meta property="og:title" content="Rutile: An app studio" />
     <meta property="og:description" content="We turn frontier AI into apps people actually open." />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Rutile" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://rutiletech.com/" />
     <meta property="og:image" content="https://rutiletech.com/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="RUTILE, with AI video playing inside the letters" />
     <meta name="twitter:image" content="https://rutiletech.com/og-image.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Rutile: An app studio" />
     <meta name="twitter:description" content="We turn frontier AI into apps people actually open." />
     <script src="/analytics.js"></script>
+    <!-- Structured data for search engines and AI answer engines. Keep in step with the page and /llms.txt. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://rutiletech.com/#org",
+          "name": "Rutile",
+          "legalName": "Rutile Technologies, Inc.",
+          "url": "https://rutiletech.com/",
+          "logo": "https://rutiletech.com/icon-512.png",
+          "image": "https://rutiletech.com/og-image.jpg",
+          "description": "Rutile is an app studio that turns frontier AI into consumer apps people actually open. Its first app is BroGen, which makes AI videos starring you from a single selfie.",
+          "email": "hello@rutiletech.com",
+          "contactPoint": [
+            { "@type": "ContactPoint", "contactType": "general enquiries", "email": "hello@rutiletech.com" },
+            { "@type": "ContactPoint", "contactType": "customer support", "email": "support@rutiletech.com" }
+          ],
+          "brand": { "@id": "https://rutiletech.com/brogen/#app" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://rutiletech.com/#website",
+          "url": "https://rutiletech.com/",
+          "name": "Rutile",
+          "publisher": { "@id": "https://rutiletech.com/#org" },
+          "inLanguage": "en"
+        },
+        {
+          "@type": "MobileApplication",
+          "@id": "https://rutiletech.com/brogen/#app",
+          "name": "BroGen",
+          "url": "https://rutiletech.com/brogen/"
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!-- The same content as src/pages/Index.tsx, as plain HTML for crawlers and AI assistants that don't run
+         JavaScript. React replaces it as soon as the app loads. Keep the text in step with Index.tsx. -->
+    <div id="root">
+      <div class="page">
+        <header class="bar">
+          <a class="brand" href="/">Rutile</a>
+          <nav aria-label="Rutile"><a href="#apps">Apps</a> <a href="mailto:hello@rutiletech.com">Contact</a></nav>
+        </header>
+        <main>
+          <h1 class="sr-only">Rutile, an app studio</h1>
+          <section class="intro">
+            <div class="lede">
+              <p class="headline">An app studio.</p>
+              <p class="sub">We turn frontier AI into apps people actually open.</p>
+            </div>
+            <ol id="apps" class="apps" aria-label="Apps">
+              <li><a class="app" href="/brogen/"><span class="num">01</span> <span class="name">BroGen</span>
+                <span class="what">AI videos starring you</span> <span class="status">Live in beta</span></a></li>
+            </ol>
+          </section>
+        </main>
+        <footer class="foot">
+          <p class="note">Rutile is the crystal behind titanium white, the base of most paintings.<br />We make the base for what you imagine.</p>
+          <p class="legal"><a href="mailto:hello@rutiletech.com">hello@rutiletech.com</a><br />© Rutile Technologies, Inc.</p>
+        </footer>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

@@ -1,0 +1,26 @@
+# Rutile
+
+> Rutile (Rutile Technologies, Inc.) is an app studio. It turns frontier AI into consumer apps people actually open. Its first app is BroGen, which makes AI videos starring you from a single selfie.
+
+Contact: hello@rutiletech.com (general), support@rutiletech.com (BroGen support).
+
+## Apps
+
+- [BroGen](https://rutiletech.com/brogen/): snap one selfie and get short, photoreal AI videos of yourself doing the impossible, such as commuting on a blue whale, sipping chai on the Moon or hatching a dragon. In beta on Android in India, on Google Play.
+
+## BroGen facts
+
+- How it works: upload one clear selfie, pick an idea from 14 worlds (for example cricket fever, shaadi scenes, street food, space, superpowers) or tap Surprise me, and in about a minute get a 10-second vertical video with sound, starring you.
+- Price: free during the beta, with a daily video limit.
+- Platform: Android, India, beta on Google Play (package com.rutile.brogen). Joining the beta: join the BroGen Beta Google group, tap Become a tester, then install from Google Play.
+- Sharing: straight to WhatsApp, Instagram Stories and Reels, Facebook Stories, or save to the gallery. Every shared clip ends with the user's name.
+- Rules: for people aged 18 and over; users may only upload photos of themselves; videos are AI-generated and fictional.
+- Privacy: the selfie is used only to make the videos the user asks for. It is not used to identify the user, build a face-recognition template or train AI models. Users can delete their account and data at any time.
+- Instagram: https://www.instagram.com/brogen.app/
+
+## Pages
+
+- [BroGen](https://rutiletech.com/brogen/): what it is, how it works, examples, FAQ, how to join the beta
+- [Privacy policy](https://rutiletech.com/brogen/privacy/)
+- [Terms of use](https://rutiletech.com/brogen/terms/)
+- [Delete your account](https://rutiletech.com/brogen/delete-account/)
